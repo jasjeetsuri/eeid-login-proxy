@@ -1,0 +1,25 @@
+{
+  "name": "eeid-login-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^3"
+  },
+  "cloudflare": {
+    "bindings": {
+      "ORIGIN_HOST": {
+        "description": "Your tenant's ciamlogin host, e.g. `contoso.ciamlogin.com`. Find it under **your tenant → Overview** in the Entra admin center."
+      },
+      "FD_ID": {
+        "description": "Any GUID — Entra does not validate the value. Generate one with `openssl rand -hex 16` formatted as a GUID, or use `00000000-0000-0000-0000-000000000000`."
+      },
+      "CUSTOM_DOMAIN": {
+        "description": "The domain verified as a **custom URL domain** in Entra External ID, e.g. `login.contoso.com`."
+      }
+    }
+  }
+}

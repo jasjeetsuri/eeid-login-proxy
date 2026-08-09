@@ -1,0 +1,23 @@
+name = "eeid-login-proxy"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+
+# Values below are placeholders. When deploying with the "Deploy to Cloudflare"
+# button, Cloudflare prompts for each of these on the setup page (using the
+# descriptions in package.json). When deploying manually with wrangler, edit
+# them here first, or set them with `wrangler secret`/dashboard vars.
+[vars]
+# The tenant's ciamlogin host, e.g. "contoso.ciamlogin.com".
+ORIGIN_HOST = "YOUR_TENANT.ciamlogin.com"
+# Any GUID. Entra does not validate the value.
+FD_ID = "00000000-0000-0000-0000-000000000000"
+# The verified custom URL domain, e.g. "login.contoso.com".
+CUSTOM_DOMAIN = "login.example.com"
+
+# The Worker route that intercepts traffic for the custom domain. Required for
+# manual `wrangler deploy`; set `pattern` to "<CUSTOM_DOMAIN>/*" and `zone_name`
+# to the Cloudflare zone that holds the domain. EEID Studio's token-based
+# provisioning configures this for you.
+# [[routes]]
+# pattern = "login.example.com/*"
+# zone_name = "example.com"
